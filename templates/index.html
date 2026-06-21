@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Research Automation Pipeline</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <i class="fas fa-flask"></i>
+                <h1>AI Research Automation Pipeline</h1>
+                <p class="subtitle">Automated End-to-End Research Workflow</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section" id="inputSection">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-search"></i>
+                        <h2>Start New Research</h2>
+                    </div>
+                    <div class="card-body">
+                        <form id="researchForm">
+                            <div class="form-group">
+                                <label for="topicInput">Research Topic</label>
+                                <textarea 
+                                    id="topicInput" 
+                                    class="form-control" 
+                                    rows="4" 
+                                    placeholder="Enter your research topic or question..."
+                                    required
+                                ></textarea>
+                                <small class="form-text">
+                                    Example: "Impact of transformer architectures on natural language understanding"
+                                </small>
+                            </div>
+                            <button type="submit" class="btn btn-primary" id="startBtn">
+                                <i class="fas fa-rocket"></i>
+                                Start Research
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Progress Section -->
+            <section class="progress-section" id="progressSection" style="display: none;">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <h2>Research in Progress</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="current-stage">
+                            <span class="stage-label">Current Stage:</span>
+                            <span class="stage-name" id="currentStage">Initializing...</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="progressBar">
+                                <span class="progress-text" id="progressText">0%</span>
+                            </div>
+                        </div>
+                        <div class="stage-message" id="stageMessage">
+                            Setting up research environment...
+                        </div>
+                        <div class="stage-timeline" id="stageTimeline">
+                            <!-- Timeline items will be added dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-check-circle"></i>
+                        <h2>Research Complete</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="results-summary">
+                            <div class="summary-item">
+                                <i class="fas fa-book"></i>
+                                <div>
+                                    <span class="summary-label">Topic</span>
+                                    <span class="summary-value" id="topicSummary">-</span>
+                                </div>
+                            </div>
+                            <div class="summary-item">
+                                <i class="fas fa-redo"></i>
+                                <div>
+                                    <span class="summary-label">Iterations</span>
+                                    <span class="summary-value" id="iterationsSummary">-</span>
+                                </div>
+                            </div>
+                            <div class="summary-item">
+                                <i class="fas fa-lightbulb"></i>
+                                <div>
+                                    <span class="summary-label">Hypotheses</span>
+                                    <span class="summary-value" id="hypothesesSummary">-</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="download-section">
+                            <h3><i class="fas fa-download"></i> Download Files</h3>
+                            <div class="download-buttons">
+                                <button class="btn btn-download" onclick="downloadFile('research_paper.md')">
+                                    <i class="fas fa-file-alt"></i> Research Paper
+                                </button>
+                                <button class="btn btn-download" onclick="downloadFile('experiment.py')">
+                                    <i class="fas fa-code"></i> Experiment Code
+                                </button>
+                                <button class="btn btn-download" onclick="downloadFile('Dockerfile')">
+                                    <i class="fab fa-docker"></i> Dockerfile
+                                </button>
+                                <button class="btn btn-download" onclick="downloadFile('results.json')">
+                                    <i class="fas fa-file-code"></i> Results JSON
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Research Paper Display -->
+                <div class="card paper-card">
+                    <div class="card-header">
+                        <i class="fas fa-file-alt"></i>
+                        <h2>Generated Research Paper</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="paper-content" id="paperContent">
+                            <!-- Markdown content will be rendered here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- New Research Button -->
+                <div class="new-research-btn-container">
+                    <button class="btn btn-secondary" onclick="resetForm()">
+                        <i class="fas fa-plus"></i>
+                        Start New Research
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>AI Research Automation Pipeline &copy; 2025</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
